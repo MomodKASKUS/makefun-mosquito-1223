@@ -1,16 +1,13 @@
-// Entry for make.fun bounty u-jackxyz72-the-mosquito-that-found-you-at-3-a-m-one-9beb0c46, entered as @0xzan.
+// Mosquito one-line entry, rebuilt in main session 23 Dec 2026.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-const ENTRY = "3:07 a.m., behind your left curtain: I bit the ankle you dangled out like room service.";
-const MAX = 100;
-function validate(s: string): string {
-  if (!s.trim()) throw new Error("empty entry");
-  if (s.length > MAX) throw new Error(`entry is ${s.length} chars, limit ${MAX}`);
-  return s;
-}
-const entry = validate(ENTRY);
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), entry + "\n", "utf8");
+const scenes = [
+  "3:07 a.m.: I found the one ankle outside your blanket and filed it under room service.",
+  "You hid under the blanket; your left ankle stayed out like it had signed the guest book.",
+];
+const entry = scenes[0];
+if (entry.length > 100) throw new Error("too long");
+const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(out, { recursive: true });
+writeFileSync(join(out, "entry.txt"), entry + "\n");
 console.log(entry);
-console.log(`(${entry.length}/${MAX} chars)`);
